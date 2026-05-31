@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>合同会社Nbrand | 会社概要</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=Noto+Sans+JP:wght@200;300;400;500&family=Noto+Serif+JP:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --forest: #1a2b1e;
+    --moss: #2d4a32;
+    --sage: #4a6741;
+    --leaf: #6b8f5e;
+    --mist: #a8c4a0;
+    --cream: #f5f0e8;
+    --warm: #faf7f2;
+    --gold: #b8965a;
+    --gold2: #d4b07a;
+    --text: #1a1a1a;
+    --muted: #6a6a6a;
+    --line: #e0d8cc;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Noto Sans JP', sans-serif;
+    background: var(--warm);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 22px 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: all 0.4s;
+  }
+
+  nav.scrolled {
+    background: rgba(26,43,30,0.96);
+    backdrop-filter: blur(16px);
+    padding: 14px 60px;
+    border-bottom: 1px solid rgba(184,150,90,0.2);
+  }
+
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 600;
+    color: #fff;
+    letter-spacing: 0.12em;
+  }
+
+  .nav-logo span { color: var(--gold2); }
+
+  .nav-links {
+    display: flex;
+    gap: 40px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: rgba(255,255,255,0.7);
+    text-decoration: none;
+    font-size: 12px;
+    letter-spacing: 0.25em;
+    font-weight: 300;
+    transition: color 0.3s;
+    position: relative;
+  }
+
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -4px; left: 0; right: 0;
+    height: 1px;
+    background: var(--gold2);
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.3s;
+  }
+
+  .nav-links a:hover { color: #fff; }
+  .nav-links a:hover::after { transform: scaleX(1); transform-origin: left; }
+
+  /* ── HERO ── */
+  .hero {
+    height: 100vh;
+    min-height: 640px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: var(--forest);
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 70% 60% at 30% 50%, rgba(45,74,50,0.9) 0%, transparent 65%),
+      radial-gradient(ellipse 50% 70% at 80% 20%, rgba(184,150,90,0.12) 0%, transparent 55%),
+      linear-gradient(160deg, #0d1a10 0%, #1a2b1e 45%, #253d29 100%);
+  }
+
+  /* Organic shapes */
+  .hero-shape {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.15;
+  }
+
+  .hero-shape-1 {
+    width: 600px; height: 600px;
+    background: var(--leaf);
+    top: -100px; right: -100px;
+  }
+
+  .hero-shape-2 {
+    width: 400px; height: 400px;
+    background: var(--gold);
+    bottom: -100px; left: -50px;
+    opacity: 0.08;
+  }
+
+  /* Vertical line */
+  .hero-vline {
+    position: absolute;
+    left: 80px; top: 0; bottom: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, transparent, rgba(184,150,90,0.4), transparent);
+  }
+
+  .hero-content {
+    position: relative;
+    text-align: center;
+    padding: 0 24px;
+    animation: heroFadeUp 1.4s ease both;
+  }
+
+  .hero-badge {
+    display: inline-block;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 12px;
+    letter-spacing: 0.5em;
+    color: var(--gold2);
+    text-transform: uppercase;
+    margin-bottom: 28px;
+    opacity: 0.9;
+  }
+
+  .hero-title {
+    font-family: 'Noto Serif JP', serif;
+    font-size: clamp(42px, 6vw, 80px);
+    font-weight: 300;
+    color: #fff;
+    line-height: 1.15;
+    letter-spacing: 0.12em;
+    margin-bottom: 8px;
+  }
+
+  .hero-title-en {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(14px, 2vw, 20px);
+    font-weight: 300;
+    color: rgba(255,255,255,0.45);
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    margin-bottom: 36px;
+  }
+
+  .hero-divider {
+    width: 48px;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--gold), transparent);
+    margin: 0 auto 28px;
+  }
+
+  .hero-tagline {
+    font-size: clamp(13px, 1.6vw, 15px);
+    font-weight: 200;
+    color: rgba(255,255,255,0.5);
+    letter-spacing: 0.2em;
+    line-height: 1.8;
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 40px; left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    animation: heroFadeUp 2s ease both;
+  }
+
+  .scroll-line {
+    width: 1px; height: 52px;
+    background: linear-gradient(to bottom, var(--gold2), transparent);
+    animation: scrollPulse 2.2s ease-in-out infinite;
+  }
+
+  .scroll-text {
+    font-size: 9px;
+    letter-spacing: 0.4em;
+    color: rgba(255,255,255,0.3);
+    text-transform: uppercase;
+  }
+
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 0.9; }
+  }
+
+  @keyframes heroFadeUp {
+    from { opacity: 0; transform: translateY(32px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── SECTIONS ── */
+  section { padding: 110px 0; }
+
+  .container {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 0 40px;
+  }
+
+  .section-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 11px;
+    letter-spacing: 0.45em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 14px;
+  }
+
+  .section-eyebrow::before {
+    content: '';
+    width: 36px; height: 1px;
+    background: var(--gold);
+    flex-shrink: 0;
+  }
+
+  .section-title {
+    font-family: 'Noto Serif JP', serif;
+    font-size: clamp(30px, 4vw, 46px);
+    font-weight: 300;
+    color: var(--forest);
+    line-height: 1.2;
+    letter-spacing: 0.06em;
+    margin-bottom: 64px;
+  }
+
+  /* ── ABOUT ── */
+  #about { background: var(--warm); }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 480px;
+    gap: 80px;
+    align-items: start;
+  }
+
+  .about-text {
+    font-size: 15px;
+    line-height: 2.2;
+    color: #3a3a3a;
+    font-weight: 300;
+  }
+
+  .about-text p + p { margin-top: 20px; }
+
+  .about-panel {
+    background: var(--forest);
+    padding: 48px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .about-panel::before {
+    content: 'N';
+    position: absolute;
+    right: -20px; bottom: -40px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 200px;
+    font-weight: 700;
+    color: rgba(255,255,255,0.03);
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  .about-panel-item {
+    padding: 20px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .about-panel-item:last-child { border-bottom: none; }
+
+  .about-panel-label {
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    color: var(--gold2);
+    font-weight: 300;
+    text-transform: uppercase;
+  }
+
+  .about-panel-value {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 14px;
+    color: rgba(255,255,255,0.85);
+    font-weight: 300;
+    line-height: 1.7;
+  }
+
+  /* ── PROFILE TABLE ── */
+  #profile { background: var(--cream); }
+
+  .profile-table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  .profile-table tr {
+    border-bottom: 1px solid var(--line);
+    transition: background 0.2s;
+  }
+
+  .profile-table tr:first-child { border-top: 1px solid var(--line); }
+  .profile-table tr:hover { background: rgba(107,143,94,0.04); }
+
+  .profile-table th {
+    width: 220px;
+    padding: 26px 0;
+    text-align: left;
+    font-size: 12px;
+    letter-spacing: 0.18em;
+    color: var(--muted);
+    font-weight: 400;
+    vertical-align: top;
+    padding-right: 32px;
+  }
+
+  .profile-table th::before {
+    content: '— ';
+    color: var(--gold);
+    font-size: 10px;
+  }
+
+  .profile-table td {
+    padding: 26px 0;
+    font-size: 15px;
+    color: var(--text);
+    font-weight: 300;
+    line-height: 1.9;
+    vertical-align: top;
+  }
+
+  /* ── SERVICES ── */
+  #services { background: var(--warm); }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    background: var(--line);
+  }
+
+  .service-card {
+    background: var(--warm);
+    padding: 44px 32px;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.3s;
+  }
+
+  .service-card::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(to right, var(--sage), var(--gold));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s;
+  }
+
+  .service-card:hover { background: #f0ede6; }
+  .service-card:hover::after { transform: scaleX(1); }
+
+  .service-icon {
+    font-size: 32px;
+    margin-bottom: 20px;
+    display: block;
+  }
+
+  .service-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 52px;
+    font-weight: 300;
+    color: rgba(45,74,50,0.08);
+    line-height: 1;
+    position: absolute;
+    top: 20px; right: 24px;
+    letter-spacing: -0.02em;
+  }
+
+  .service-title {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 15px;
+    font-weight: 400;
+    color: var(--forest);
+    margin-bottom: 12px;
+    letter-spacing: 0.05em;
+    line-height: 1.6;
+  }
+
+  .service-desc {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.9;
+    font-weight: 300;
+  }
+
+  /* ── CONTACT ── */
+  #contact { background: var(--forest); position: relative; overflow: hidden; }
+
+  .contact-bg {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 60% 80% at 80% 50%, rgba(107,143,94,0.12) 0%, transparent 60%);
+  }
+
+  #contact .section-title { color: #fff; }
+  #contact .section-eyebrow { color: var(--gold2); }
+  #contact .section-eyebrow::before { background: var(--gold2); }
+
+  .contact-grid {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+
+  .contact-info dt {
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    color: var(--gold2);
+    font-weight: 300;
+    margin-bottom: 8px;
+    margin-top: 28px;
+    text-transform: uppercase;
+  }
+
+  .contact-info dt:first-child { margin-top: 0; }
+
+  .contact-info dd {
+    font-size: 15px;
+    color: rgba(255,255,255,0.8);
+    font-weight: 300;
+    line-height: 1.9;
+  }
+
+  .contact-info dd a {
+    color: rgba(255,255,255,0.8);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+
+  .contact-info dd a:hover { color: var(--gold2); }
+
+  .map-wrap {
+    aspect-ratio: 4/3;
+    overflow: hidden;
+    filter: grayscale(40%) contrast(1.05) brightness(0.9);
+  }
+
+  .map-wrap iframe {
+    width: 100%; height: 100%;
+    border: 0;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #0a120c;
+    padding: 56px 0 36px;
+    text-align: center;
+  }
+
+  .footer-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 24px;
+    font-weight: 600;
+    color: #fff;
+    letter-spacing: 0.15em;
+    margin-bottom: 16px;
+  }
+
+  .footer-logo span { color: var(--gold2); }
+
+  .footer-divider {
+    width: 36px; height: 1px;
+    background: rgba(184,150,90,0.35);
+    margin: 20px auto;
+  }
+
+  .footer-info {
+    font-size: 12px;
+    color: rgba(255,255,255,0.28);
+    letter-spacing: 0.12em;
+    font-weight: 300;
+    line-height: 2;
+  }
+
+  .footer-copy {
+    margin-top: 28px;
+    font-size: 11px;
+    color: rgba(255,255,255,0.16);
+    letter-spacing: 0.1em;
+  }
+
+  /* ── REVEAL ── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(36px);
+    transition: opacity 0.9s ease, transform 0.9s ease;
+  }
+
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+  .reveal-delay-5 { transition-delay: 0.5s; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 16px 24px; }
+    nav.scrolled { padding: 12px 24px; }
+    .nav-links { display: none; }
+    .container { padding: 0 24px; }
+    section { padding: 80px 0; }
+    .about-grid { grid-template-columns: 1fr; gap: 48px; }
+    .services-grid { grid-template-columns: 1fr 1fr; }
+    .contact-grid { grid-template-columns: 1fr; gap: 48px; }
+    .profile-table th { width: 130px; }
+  }
+
+  @media (max-width: 600px) {
+    .services-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="mainNav">
+  <div class="nav-logo">N<span>brand</span></div>
+  <ul class="nav-links">
+    <li><a href="#about">会社について</a></li>
+    <li><a href="#profile">会社概要</a></li>
+    <li><a href="#services">事業内容</a></li>
+    <li><a href="#contact">お問い合わせ</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-shape hero-shape-1"></div>
+  <div class="hero-shape hero-shape-2"></div>
+  <div class="hero-vline"></div>
+  <div class="hero-content">
+    <div class="hero-badge">Godo Kaisha Nbrand</div>
+    <h1 class="hero-title">合同会社<br>Nbrand</h1>
+    <p class="hero-title-en">N b r a n d &nbsp; C o ., &nbsp; L t d .</p>
+    <div class="hero-divider"></div>
+    <p class="hero-tagline">
+      運送・建設・造園、確かな技術で<br>地域社会に貢献します。
+    </p>
+  </div>
+  <div class="scroll-hint">
+    <div class="scroll-line"></div>
+    <span class="scroll-text">Scroll</span>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="reveal">
+        <div class="section-eyebrow">About Us</div>
+        <h2 class="section-title">私たちについて</h2>
+        <div class="about-text">
+          <p>合同会社Nbrandは、令和4年5月に神奈川県湯河原町にて設立いたしました。</p>
+          <p>一般貨物自動車運送事業・貨物軽自動車運送事業を主軸に、土木・建設・造園分野でも幅広いサービスを展開しております。</p>
+          <p>地域のお客様に寄り添い、確かな技術と誠実な姿勢で、より良い生活環境の実現に貢献してまいります。</p>
+        </div>
+      </div>
+      <div class="about-panel reveal reveal-delay-2">
+        <div class="about-panel-item">
+          <span class="about-panel-label">会社名</span>
+          <span class="about-panel-value">合同会社Nbrand</span>
+        </div>
+        <div class="about-panel-item">
+          <span class="about-panel-label">設立</span>
+          <span class="about-panel-value">令和4年5月17日</span>
+        </div>
+        <div class="about-panel-item">
+          <span class="about-panel-label">所在地</span>
+          <span class="about-panel-value">神奈川県足柄下郡<br>湯河原町福浦477番地</span>
+        </div>
+        <div class="about-panel-item">
+          <span class="about-panel-label">代表者</span>
+          <span class="about-panel-value">小澤 文哉</span>
+        </div>
+        <div class="about-panel-item">
+          <span class="about-panel-label">資本金</span>
+          <span class="about-panel-value">金1万円</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROFILE TABLE -->
+<section id="profile">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-eyebrow">Company Profile</div>
+      <h2 class="section-title">会社概要</h2>
+    </div>
+    <table class="profile-table reveal reveal-delay-1">
+      <tbody>
+        <tr>
+          <th>会社名</th>
+          <td>合同会社Nbrand</td>
+        </tr>
+        <tr>
+          <th>法人番号</th>
+          <td>1021003011717</td>
+        </tr>
+        <tr>
+          <th>設立</th>
+          <td>令和4年5月17日（2022年）</td>
+        </tr>
+        <tr>
+          <th>資本金</th>
+          <td>金1万円</td>
+        </tr>
+        <tr>
+          <th>代表者</th>
+          <td>小澤 文哉（代表取締役）</td>
+        </tr>
+        <tr>
+          <th>所在地</th>
+          <td>〒259-0311<br>神奈川県足柄下郡湯河原町福浦477番地</td>
+        </tr>
+        <tr>
+          <th>電話番号</th>
+          <td>0465-20-9804</td>
+        </tr>
+        <tr>
+          <th>事業内容</th>
+          <td>一般貨物自動車運送事業、貨物軽自動車運送事業、とび・土工・コンクリート工事業、舗装工事業、土木工事業、造園工事業</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-eyebrow">Our Services</div>
+      <h2 class="section-title">事業内容</h2>
+    </div>
+  </div>
+  <div style="max-width:1080px;margin:0 auto;padding:0 40px">
+    <div class="services-grid">
+      <div class="service-card reveal">
+        <div class="service-num">01</div>
+        <span class="service-icon">🚛</span>
+        <div class="service-title">一般貨物自動車<br>運送事業</div>
+        <div class="service-desc">法人・個人のお客様の荷物を安全かつ迅速にお届けします。</div>
+      </div>
+      <div class="service-card reveal reveal-delay-1">
+        <div class="service-num">02</div>
+        <span class="service-icon">📦</span>
+        <div class="service-title">貨物軽自動車<br>運送事業</div>
+        <div class="service-desc">軽自動車を活用した小口配送・ラストワンマイル物流に対応します。</div>
+      </div>
+      <div class="service-card reveal reveal-delay-2">
+        <div class="service-num">03</div>
+        <span class="service-icon">🏗️</span>
+        <div class="service-title">とび・土工・<br>コンクリート工事</div>
+        <div class="service-desc">確かな技術と経験で、基礎工事から仮設工事まで対応します。</div>
+      </div>
+      <div class="service-card reveal reveal-delay-1">
+        <div class="service-num">04</div>
+        <span class="service-icon">🛣️</span>
+        <div class="service-title">舗装工事業</div>
+        <div class="service-desc">道路・駐車場・歩道などの舗装工事を高品質に施工します。</div>
+      </div>
+      <div class="service-card reveal reveal-delay-2">
+        <div class="service-num">05</div>
+        <span class="service-icon">⛏️</span>
+        <div class="service-title">土木工事業</div>
+        <div class="service-desc">造成工事・排水工事・擁壁工事など幅広い土木工事に対応します。</div>
+      </div>
+      <div class="service-card reveal reveal-delay-3">
+        <div class="service-num">06</div>
+        <span class="service-icon">🌿</span>
+        <div class="service-title">造園工事業</div>
+        <div class="service-desc">庭園設計・植栽工事・剪定など、緑豊かな空間づくりをサポートします。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-bg"></div>
+  <div class="container">
+    <div class="reveal">
+      <div class="section-eyebrow">Contact</div>
+      <h2 class="section-title">お問い合わせ</h2>
+    </div>
+    <div class="contact-grid reveal reveal-delay-1">
+      <dl class="contact-info">
+        <dt>会社名</dt>
+        <dd>合同会社Nbrand</dd>
+        <dt>所在地</dt>
+        <dd>〒259-0311<br>神奈川県足柄下郡湯河原町福浦477番地</dd>
+        <dt>電話番号</dt>
+        <dd><a href="tel:0465209804">0465-20-9804</a></dd>
+        <dt>設立</dt>
+        <dd>令和4年5月17日</dd>
+        <dt>代表者</dt>
+        <dd>小澤 文哉</dd>
+      </dl>
+      <div class="map-wrap">
+        <iframe
+          src="https://maps.google.com/maps?q=神奈川県足柄下郡湯河原町福浦477&output=embed&z=15"
+          allowfullscreen=""
+          loading="lazy">
+        </iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">N<span>brand</span></div>
+  <div class="footer-divider"></div>
+  <div class="footer-info">
+    〒259-0311 神奈川県足柄下郡湯河原町福浦477番地<br>
+    TEL: 0465-20-9804　｜　設立: 令和4年5月17日
+  </div>
+  <div class="footer-copy">
+    © 2022 合同会社Nbrand All Rights Reserved.
+  </div>
+</footer>
+
+<script>
+  // Nav scroll
+  const nav = document.getElementById('mainNav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // Reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
